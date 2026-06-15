@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Neha Nagaraj — Data Scientist · Finance &amp; FinTech</title>
+
+<!-- SEO -->
+<meta name="description" content="Neha Nagaraj is a Data Science graduate student at Stevens Institute of Technology seeking full-time roles in financial data science, credit risk analytics, and quantitative analytics. Experienced in Python, SQL, ML, NLP, and Tableau." />
+<meta name="keywords" content="data science, fintech, credit risk, quantitative analytics, machine learning, NLP, Python, SQL, Stevens Institute of Technology" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Neha Nagaraj — Data Scientist · Finance &amp; FinTech" />
+<meta property="og:description" content="Graduate researcher at Stevens turning financial and behavioral data into decisions that matter. Seeking full-time roles in data science and analytics within finance and fintech." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://YOUR-SITE-URL.com" />
+<meta property="og:image" content="https://YOUR-SITE-URL.com/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Neha Nagaraj — Data Scientist" />
+<meta name="twitter:description" content="Seeking full-time data science roles in finance and fintech." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@300;400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #080c10; --bg2: #0e1318; --bg3: #141c24;
+    --teal: #00d4a8; --teal-dim: rgba(0,212,168,0.12);
+    --amber: #f5a623; --amber-dim: rgba(245,166,35,0.12);
+    --text: #e8edf2; --muted: #6c8299;
+    --border: rgba(255,255,255,0.07); --radius: 4px;
+    --green: #22c55e;
+    --nav-bg: rgba(8,12,16,0.88);
+    --shadow: rgba(0,0,0,0.3);
+  }
+  body.light {
+    --bg: #f5f7fa; --bg2: #ffffff; --bg3: #edf0f4;
+    --text: #0f1923; --muted: #5a6a7a;
+    --border: rgba(0,0,0,0.08);
+    --teal-dim: rgba(0,180,140,0.1);
+    --nav-bg: rgba(245,247,250,0.92);
+    --shadow: rgba(0,0,0,0.1);
+  }
+  body.light .hero-grid-bg { opacity: 0.4; }
+  body.light nav { background: var(--nav-bg); }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.7; overflow-x: hidden; transition: background 0.3s, color 0.3s; }
+
+  /* THEME TOGGLE */
+  .theme-toggle { background: none; border: 1px solid var(--border); border-radius: 20px; padding: 0.3rem 0.75rem; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; transition: all 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+  .theme-toggle:hover { border-color: var(--teal); color: var(--teal); }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 3rem; background: var(--nav-bg); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); transition: background 0.3s; }
+  .nav-left { display: flex; align-items: center; gap: 1.25rem; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.08em; color: var(--teal); text-decoration: none; text-transform: uppercase; }
+  .nav-status { display: flex; align-items: center; gap: 0.45rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--green); text-transform: uppercase; }
+  .nav-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); animation: pulse 2s infinite; flex-shrink: 0; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.06em; color: var(--muted); text-decoration: none; text-transform: uppercase; transition: color 0.2s; position: relative; padding-bottom: 4px; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 2px; background: var(--teal); transform: scaleX(0); transition: transform 0.25s ease; border-radius: 1px; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a.active { color: var(--teal); }
+  .nav-links a.active::after { transform: scaleX(1); }
+
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--teal); text-transform: uppercase; margin-bottom: 0.75rem; }
+  h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; margin-bottom: 3rem; }
+
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 8rem; padding-bottom: 4rem; position: relative; max-width: 100%; padding-left: 3rem; padding-right: 3rem; }
+  .hero-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em; color: var(--teal); text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.7s 0.1s forwards; }
+  .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3rem, 8vw, 7rem); line-height: 0.95; letter-spacing: -0.02em; max-width: 900px; opacity: 0; animation: fadeUp 0.7s 0.25s forwards; }
+  .hero-name em { font-style: normal; color: var(--teal); }
+  .hero-tagline { margin-top: 2rem; font-size: 1.1rem; font-weight: 300; color: var(--muted); max-width: 540px; opacity: 0; animation: fadeUp 0.7s 0.4s forwards; }
+  .hero-seeking { margin-top: 1.25rem; max-width: 560px; font-size: 0.9rem; color: var(--muted); font-weight: 300; line-height: 1.6; background: rgba(0,212,168,0.06); border: 1px solid rgba(0,212,168,0.18); border-radius: var(--radius); padding: 0.9rem 1.25rem; opacity: 0; animation: fadeUp 0.7s 0.5s forwards; }
+  .hero-seeking strong { color: var(--teal); font-weight: 500; }
+  .hero-cta { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.62s forwards; }
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.75rem 1.75rem; border-radius: var(--radius); text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--teal); color: #080c10; border: 1px solid var(--teal); }
+  .btn-primary:hover { background: transparent; color: var(--teal); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-grid-bg { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%); }
+  #hero > * { position: relative; z-index: 1; }
+
+  #about { border-top: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-text p { color: var(--muted); font-weight: 300; margin-bottom: 1rem; }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .headshot-wrap { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.75rem; }
+  .headshot-circle { width: 100px; height: 100px; border-radius: 50%; background: var(--bg3); border: 2px solid rgba(0,212,168,0.3); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--teal); flex-shrink: 0; }
+  .headshot-info .headshot-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+  .headshot-info .headshot-note { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: var(--muted); margin-top: 0.25rem; border: 1px dashed rgba(255,255,255,0.1); padding: 0.3rem 0.6rem; border-radius: 2px; display: inline-block; }
+  .edu-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; position: relative; overflow: hidden; transition: border-color 0.2s; }
+  .edu-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--teal); }
+  .edu-card:hover { border-color: rgba(0,212,168,0.3); }
+  .edu-degree { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; }
+  .edu-school { color: var(--teal); font-size: 0.88rem; margin: 0.25rem 0; }
+  .edu-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em; }
+  .gpa-badge { display: inline-block; background: var(--teal-dim); color: var(--teal); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; padding: 0.2rem 0.6rem; border-radius: 2px; margin-top: 0.5rem; }
+
+  #experience { border-top: 1px solid var(--border); }
+  .exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+  .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .exp-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em; padding-top: 0.2rem; text-transform: uppercase; }
+  .exp-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.2rem; }
+  .exp-company { color: var(--teal); font-size: 0.88rem; margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { color: var(--muted); font-weight: 300; font-size: 0.92rem; margin-bottom: 0.6rem; padding-left: 1rem; position: relative; }
+  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--teal); font-size: 0.7rem; line-height: 1.9; }
+
+  #publications { border-top: 1px solid var(--border); }
+  .pub-item { display: grid; grid-template-columns: 200px 1fr; gap: 2rem; }
+  .pub-venue { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+  .pub-badge { display: inline-block; background: var(--amber-dim); color: var(--amber); font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; padding: 0.15rem 0.55rem; border-radius: 2px; }
+  .pub-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .pub-desc { color: var(--muted); font-size: 0.88rem; font-weight: 300; margin-bottom: 0.75rem; }
+  .pub-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--teal); text-decoration: none; letter-spacing: 0.04em; border-bottom: 1px solid rgba(0,212,168,0.3); padding-bottom: 1px; transition: border-color 0.2s; }
+  .pub-link:hover { border-color: var(--teal); }
+
+  #projects { border-top: 1px solid var(--border); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; grid-auto-rows: 1fr; }
+  .project-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.6rem; }
+  .project-card::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at top left, var(--teal-dim), transparent 65%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .project-card:hover { border-color: rgba(0,212,168,0.4); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .project-card:hover::after { opacity: 1; }
+  .project-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+  .project-summary { font-size: 0.83rem; color: var(--muted); font-weight: 300; line-height: 1.6; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-top: 0.25rem; }
+  .tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.63rem; letter-spacing: 0.04em; background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted); padding: 0.18rem 0.5rem; border-radius: 2px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+  .card-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--teal); text-decoration: none; letter-spacing: 0.04em; z-index: 1; }
+  .card-link:hover { opacity: 0.7; }
+  .card-hint { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; color: rgba(0,212,168,0.45); letter-spacing: 0.05em; }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); z-index: 500; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { position: fixed; bottom: 0; left: 0; right: 0; z-index: 501; background: var(--bg2); border-top: 1px solid rgba(0,212,168,0.25); border-radius: 12px 12px 0 0; padding: 2.5rem 3rem; transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1); max-height: 80vh; overflow-y: auto; }
+  .modal.open { transform: translateY(0); }
+  .modal-inner { display: grid; grid-template-columns: 240px 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto; }
+  .modal-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: 1px solid var(--border); color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; padding: 0.4rem 0.9rem; border-radius: 2px; cursor: pointer; transition: all 0.2s; letter-spacing: 0.05em; }
+  .modal-close:hover { border-color: var(--teal); color: var(--teal); }
+  .modal-meta { display: flex; flex-direction: column; gap: 1.25rem; padding-top: 0.25rem; }
+  .modal-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .modal-links { display: flex; flex-direction: column; gap: 0.6rem; }
+  .modal-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--teal); text-decoration: none; letter-spacing: 0.04em; transition: opacity 0.2s; width: fit-content; border-bottom: 1px solid rgba(0,212,168,0.3); padding-bottom: 1px; }
+  .modal-link:hover { opacity: 0.7; }
+  .modal-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem; line-height: 1.2; margin-bottom: 1.5rem; }
+  .modal-bullets { list-style: none; }
+  .modal-bullets li { color: var(--muted); font-weight: 300; font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.9rem; padding-left: 1.25rem; position: relative; }
+  .modal-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--teal); font-size: 0.72rem; line-height: 2; }
+  .modal-metric { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--teal); margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+
+  #skills { border-top: 1px solid var(--border); }
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+  .skill-group-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 1rem; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill { background: var(--bg3); border: 1px solid var(--border); color: var(--text); font-size: 0.83rem; font-weight: 300; padding: 0.35rem 0.9rem; border-radius: 2px; transition: all 0.2s; }
+  .skill-pill:hover { border-color: var(--teal); color: var(--teal); }
+
+  #contact { border-top: 1px solid var(--border); text-align: center; }
+  #contact h2 { margin-bottom: 1rem; }
+  #contact p { color: var(--muted); font-weight: 300; margin-bottom: 2.5rem; }
+  .contact-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; letter-spacing: 0.05em; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: all 0.2s; }
+  .contact-link:hover { color: var(--teal); border-color: var(--teal); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--muted); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* SECTION TRANSITION LINE */
+  .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--teal), transparent); transform: scaleX(0); transition: transform 1s ease; }
+  .section-divider.visible { transform: scaleX(1); }
+
+  /* METRIC CALLOUT ON CARDS */
+  .card-metric { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--teal); line-height: 1; margin-bottom: 0.2rem; }
+  .card-metric-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+
+    .nav-status span:not(.nav-status-dot) { display: none; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.65rem; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .exp-item, .pub-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+    .modal { padding: 2rem 1.5rem; max-height: 90vh; }
+    .skills-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <a href="#hero" class="nav-logo">NN</a>
+    <div class="nav-status">
+      <span class="nav-status-dot"></span>
+      <span>Open to opportunities</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">☀ Light</button>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <p class="hero-label">Data Analyst · Finance &amp; FinTech</p>
+  <h1 class="hero-name">Neha<br/><em>Nagaraj</em></h1>
+  <p class="hero-tagline">M.S. Data Science · Stevens Institute of Technology — turning complex financial and behavioral data into decisions that matter.</p>
+  <div class="hero-seeking">
+    Seeking <strong>full-time roles</strong> in data science, credit risk analytics, and business analytics within <strong>finance and fintech</strong>.
+  </div>
+</div>
+
+<div class="section-divider reveal"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="reveal">A data scientist<br/>with a researcher's mindset</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a <strong>Data Analyst</strong> with an M.S. in Data Science from Stevens Institute of Technology, skilled in statistical modeling, machine learning, and data visualization.</p>
+      <p>My work spans time-series forecasting, NLP on financial filings, credit risk analysis, and fraud detection — always focused on <strong>deriving actionable insights</strong> from real-world financial data.</p>
+      <p>Before pivoting to data science, I studied Electronics &amp; Communication Engineering, giving me a strong foundation in systems thinking and quantitative problem-solving.</p>
+      <p>Most recently I worked as a <strong>Graduate Data Analyst</strong> at the Office of the Registrar at Stevens, supporting data workflows for 5,000+ student records.</p>
+    </div>
+    <div class="reveal">
+      <div class="headshot-wrap">
+        <div class="headshot-circle">NN</div>
+        <div class="headshot-info">
+          <div class="headshot-name">Neha Nagaraj</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">M.S. in Data Science</div>
+        <div class="edu-school">Stevens Institute of Technology</div>
+        <div class="edu-meta">Hoboken, NJ · Sept 2024 – May 2026</div>
+        <span class="gpa-badge">GPA: 3.9 / 4.0 · Graduated</span>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">B.Tech in Electronics &amp; Communication Engineering</div>
+        <div class="edu-school">PES University</div>
+        <div class="edu-meta">Bengaluru, India · Dec 2020 – June 2024</div>
+        <span class="gpa-badge">GPA: 3.28 / 4.0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider reveal"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label reveal">Experience</p>
+  <h2 class="reveal">Where I've worked</h2>
+
+  <div class="exp-item reveal">
+    <div class="exp-date">Sept 2025 – May 2026</div>
+    <div>
+      <div class="exp-role">Graduate Data Analyst</div>
+      <div class="exp-company">Office of the Registrar · Stevens Institute of Technology</div>
+      <ul class="exp-bullets">
+        <li>Supported data reconciliation, record audits, and reporting workflows for 5,000+ student records, ensuring data integrity across institutional systems and compliance with federal reporting standards.</li>
+        <li>Conducted a comprehensive benchmarking study across 20+ peer universities to analyze enrollment trends and competitive positioning, with findings directly informing recruitment strategy and contributing to a measurable rise in incoming student applications.</li>
+        <li>Built automated reporting pipelines using Excel and SQL for trend analysis, compliance checks, and audit workflows, reducing manual effort and improving overall reporting efficiency by 20%.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item reveal">
+    <div class="exp-date">Aug 2023 – Jun 2024</div>
+    <div>
+      <div class="exp-role">Data Analyst</div>
+      <div class="exp-company">Seminarroom Education Pvt. Ltd.</div>
+      <ul class="exp-bullets">
+        <li>Analyzed learner engagement data across 12+ projects to identify performance gaps, optimize curriculum pacing, and improve content delivery for 200+ students across multiple cohorts.</li>
+        <li>Tracked and reported student outcomes using data-driven metrics and learning analytics dashboards, enabling instructors to identify at-risk learners early and refine workshop content and instructional strategies accordingly.</li>
+        <li>Leveraged assessment and performance trend data to iteratively refine learning modules, integrating industry coding best practices and problem-solving frameworks that improved student completion and assessment scores.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item reveal">
+    <div class="exp-date">Jun 2023 – Jul 2023</div>
+    <div>
+      <div class="exp-role">Data Research Intern</div>
+      <div class="exp-company">PES University · IEEE Xplore</div>
+      <ul class="exp-bullets">
+        <li>Collected and processed real-time MQ-3 alcohol sensor data in automotive environments, building a clean, structured dataset to support downstream signal analysis and safety system development.</li>
+        <li>Achieved 98% detection accuracy by applying signal pattern analysis and data-driven threshold calibration techniques, significantly outperforming baseline rule-based approaches.</li>
+        <li>Iteratively optimized detection thresholds through systematic data analysis, reducing false positives in automotive safety scenarios and improving the system's reliability for real-world deployment — published in IEEE Xplore.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider reveal"></div>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <p class="section-label reveal">Publications</p>
+  <h2 class="reveal">Research</h2>
+  <div class="pub-item reveal">
+    <div>
+      <div class="pub-venue">IEEE Xplore · 2023</div>
+      <span class="pub-badge">Published</span>
+    </div>
+    <div>
+      <div class="pub-title">Real-Time Alcohol Detection System for Automotive Safety</div>
+      <div class="pub-desc">Engineered a sensor-based prototype using the MQ-3 alcohol sensor achieving 98% detection accuracy. Research focused on integrating real-time detection techniques into automotive safety systems, published via PES University through IEEE Xplore.</div>
+      <a href="https://ieeexplore.ieee.org/document/10290403" target="_blank" class="pub-link">View on IEEE Xplore ↗</a>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider reveal"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label reveal">Projects</p>
+  <h2 class="reveal">Selected work</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal" onclick="openModal('ts')">
+      <div class="project-year">Sept 2025 – Dec 2025</div>
+      <div class="project-title">Time Series Forecasting for FinTech Data</div>
+      <div class="project-summary">Modeled Bitcoin prices and U.S. credit-card debt using ARIMA/SARIMA to capture volatility and seasonal trends. Validated with ADF, ACF/PACF, and Ljung-Box diagnostics.</div>
+      <div class="project-tags"><span class="tag">ARIMA</span><span class="tag">SARIMA</span><span class="tag">Python</span><span class="tag">Statsmodels</span></div>
+      <div class="card-footer">
+        <a href="https://github.com/YOUR-GITHUB/fintech-forecasting" target="_blank" class="card-link" onclick="event.stopPropagation()">GitHub ↗</a>
+        <span class="card-hint">Click for details →</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" onclick="openModal('sp')">
+      <div class="project-year">Jan 2025 – May 2025</div>
+      <div class="project-title">S&amp;P 500 Financial Metrics Analysis</div>
+      <div class="project-summary">Identified sector trends across S&amp;P 500 using hypothesis testing, OLS regression (R²=0.47), and K-Means + PCA clustering to group companies by financial profile.</div>
+      <div class="project-tags"><span class="tag">OLS Regression</span><span class="tag">K-Means</span><span class="tag">PCA</span><span class="tag">R</span></div>
+      <div class="card-footer">
+        <a href="https://github.com/YOUR-GITHUB/sp500-analysis" target="_blank" class="card-link" onclick="event.stopPropagation()">GitHub ↗</a>
+        <span class="card-hint">Click for details →</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" onclick="openModal('fraud')">
+      <div class="project-year">Sept 2024 – Dec 2024</div>
+      <div class="project-title">Behavioral Analytics for Fraud Detection</div>
+      <div class="project-summary">Built an ML fraud detection framework achieving 96.5% accuracy with an Ensemble Model, outperforming Random Forest and Gradient Boosting baselines using SMOTE and PCA.</div>
+      <div class="project-tags"><span class="tag">Ensemble ML</span><span class="tag">SMOTE</span><span class="tag">PCA</span><span class="tag">t-SNE</span></div>
+      <div class="card-footer">
+        <a href="https://github.com/YOUR-GITHUB/fraud-detection" target="_blank" class="card-link" onclick="event.stopPropagation()">GitHub ↗</a>
+        <span class="card-hint">Click for details →</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" onclick="openModal('lc')">
+      <div class="project-year">Sept 2025 – Dec 2025</div>
+      <div class="project-title">LendingClub Loan Risk &amp; Performance Analysis</div>
+      <div class="project-summary">Analyzed 2007–2018 LendingClub data in Tableau to surface credit risk drivers — DTI, FICO, loan purpose — across 18+ dashboard story points with borrower segmentation.</div>
+      <div class="project-tags"><span class="tag">Tableau</span><span class="tag">Credit Risk</span><span class="tag">Clustering</span><span class="tag">FICO</span></div>
+      <div class="card-footer">
+        <a href="YOUR-TABLEAU-LINK" target="_blank" class="card-link" onclick="event.stopPropagation()">View Dashboard ↗</a>
+        <span class="card-hint">Click for details →</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" onclick="openModal('sec')">
+      <div class="project-year">Sept 2025 – Dec 2025</div>
+      <div class="project-title">Transformer-Based Summarization of SEC 10-K Filings</div>
+      <div class="project-summary">Fine-tuned BART-Large-CNN to summarize SEC 10-K MD&amp;A sections, achieving ROUGE-1: 0.58, ROUGE-2: 0.53, ROUGE-L: 0.57 with validation loss converging from 0.50 to 0.09.</div>
+      <div class="project-tags"><span class="tag">BART</span><span class="tag">HuggingFace</span><span class="tag">NLP</span><span class="tag">Fine-tuning</span></div>
+      <div class="card-footer">
+        <a href="https://github.com/YOUR-GITHUB/sec-10k-summarizer" target="_blank" class="card-link" onclick="event.stopPropagation()">GitHub ↗</a>
+        <span class="card-hint">Click for details →</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal" onclick="openModal('movie')">
+      <div class="project-year">Jan 2025 – May 2025</div>
+      <div class="project-title">Movie Audience Score Prediction</div>
+      <div class="project-summary">Scraped 500+ Rotten Tomatoes movies, applied TF-IDF on synopsis text, and trained an XGBoost classifier with hyperparameter tuning to achieve 80% accuracy on imbalanced data.</div>
+      <div class="project-tags"><span class="tag">XGBoost</span><span class="tag">TF-IDF</span><span class="tag">Web Scraping</span><span class="tag">NLP</span></div>
+      <div class="card-footer">
+        <a href="https://github.com/YOUR-GITHUB/audience-score-prediction" target="_blank" class="card-link" onclick="event.stopPropagation()">GitHub ↗</a>
+        <span class="card-hint">Click for details →</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="projectModal">
+  <button class="modal-close" onclick="closeModal()">✕ Close</button>
+  <div class="modal-inner">
+    <div class="modal-meta">
+      <div class="modal-year" id="mYear"></div>
+      <div class="modal-tags" id="mTags"></div>
+      <div class="modal-links" id="mLinks"></div>
+    </div>
+    <div>
+      <div class="modal-title" id="mTitle"></div>
+      <ul class="modal-bullets" id="mBullets"></ul>
+      <div class="modal-metric" id="mMetric"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  ts: {
+    year: 'Sept 2025 – Dec 2025',
+    title: 'Time Series Forecasting for FinTech Data',
+    tags: ['ARIMA', 'SARIMA', 'Python', 'Statsmodels', 'Time Series'],
+    bullets: [
+      'Modeled Bitcoin prices and U.S. credit-card debt using ARIMA/SARIMA to capture short-term volatility and long-term seasonal trends, enabling forward-looking financial forecasts.',
+      'Applied stationarity testing (ADF), differencing, and AIC/BIC-based model selection to ensure robust and well-specified time-series models across both datasets.',
+      'Validated forecasts using ACF/PACF diagnostics and Ljung-Box tests to confirm model adequacy and residual independence.'
+    ],
+    links: [{ label: 'GitHub ↗', url: 'https://github.com/YOUR-GITHUB/fintech-forecasting' }]
+  },
+  sp: {
+    year: 'Jan 2025 – May 2025',
+    title: 'S&P 500 Financial Metrics Analysis',
+    tags: ['OLS Regression', 'K-Means', 'PCA', 'R', 'Hypothesis Testing'],
+    bullets: [
+      'Analyzed financial metrics across S&P 500 constituents to identify sector-specific trends and cross-sectional relationships between valuation, size, and performance indicators.',
+      'Performed hypothesis testing (Mann-Whitney U, Kruskal-Wallis, Chi-Square) to examine statistically significant differences in Market Cap and P/E ratios across sectors.',
+      'Built a predictive OLS regression model to estimate Log(Market Cap), achieving an R² of 0.47 and identifying key financial drivers of firm size.',
+      'Applied K-Means clustering with PCA dimensionality reduction to group S&P 500 companies by financial profile and visualize distinct market segments.'
+    ],
+    metric: '↗ OLS R² ≈ 0.47',
+    links: [{ label: 'GitHub ↗', url: 'https://github.com/YOUR-GITHUB/sp500-analysis' }]
+  },
+  fraud: {
+    year: 'Sept 2024 – Dec 2024',
+    title: 'Behavioral Analytics for Fraud Detection',
+    tags: ['Ensemble ML', 'SMOTE', 'PCA', 't-SNE', 'Scikit-learn'],
+    bullets: [
+      'Developed an ML-driven fraud detection framework leveraging behavioral analytics to identify anomalous transaction patterns in imbalanced financial datasets.',
+      'Achieved 96.5% accuracy using an Ensemble Model, outperforming standalone Random Forest (84.1%) and Gradient Boosting (90%) baselines, with SMOTE applied to correct class imbalance.',
+      'Reduced feature dimensionality by 50% using PCA and t-SNE, improving both model interpretability and runtime performance without sacrificing predictive accuracy.'
+    ],
+    metric: '↗ 96.5% accuracy · outperformed RF (84.1%) and Gradient Boosting (90%)',
+    links: [{ label: 'GitHub ↗', url: 'https://github.com/YOUR-GITHUB/fraud-detection' }]
+  },
+  lc: {
+    year: 'Sept 2025 – Dec 2025',
+    title: 'LendingClub Loan Risk & Performance Analysis',
+    tags: ['Tableau', 'Credit Risk', 'Clustering', 'FICO', 'Lending Analytics'],
+    bullets: [
+      'Analyzed LendingClub loan data spanning 2007–2018 using Tableau to identify key drivers of credit risk including DTI ratio, FICO score, employment length, and loan purpose.',
+      'Built 10+ interactive visualizations and an 18-point multi-dashboard analytical story uncovering trends in loan issuance, default rates, and risk-based pricing across credit grades.',
+      'Applied clustering techniques on FICO vs. DTI dimensions to segment borrowers into distinct risk groups, providing deeper insights into repayment behavior and lending patterns.'
+    ],
+    metric: '↗ 18+ story points · FICO vs DTI borrower segmentation',
+    links: [{ label: 'View Tableau Dashboard ↗', url: 'YOUR-TABLEAU-LINK' }]
+  },
+  sec: {
+    year: 'Sept 2025 – Dec 2025',
+    title: 'Transformer-Based Summarization of SEC 10-K Filings',
+    tags: ['BART', 'HuggingFace', 'NLP', 'SEC Filings', 'Fine-tuning', 'Python'],
+    bullets: [
+      'Built an end-to-end NLP pipeline to process SEC 10-K filings, covering HTML parsing, MD&A section extraction, and multi-stage text cleaning to prepare financial documents for summarization.',
+      'Fine-tuned BART-Large-CNN on a T4 GPU using weak supervision via pseudo-summaries, achieving strong convergence with validation loss dropping from 0.50 to 0.09.',
+      'Achieved ROUGE-1: 0.58, ROUGE-2: 0.53, and ROUGE-L: 0.57 — demonstrating high-quality abstractive summarization of complex financial disclosures.'
+    ],
+    metric: '↗ ROUGE-1: 0.58 · ROUGE-2: 0.53 · ROUGE-L: 0.57',
+    links: [{ label: 'GitHub ↗', url: 'https://github.com/YOUR-GITHUB/sec-10k-summarizer' }]
+  },
+  movie: {
+    year: 'Jan 2025 – May 2025',
+    title: 'Movie Audience Score Prediction',
+    tags: ['XGBoost', 'TF-IDF', 'Web Scraping', 'NLP', 'Python'],
+    bullets: [
+      'Scraped and curated a dataset of 500+ movies from Rotten Tomatoes, extracting structured features including genre, critic scores, audience scores, and unstructured synopsis text.',
+      'Applied TF-IDF vectorization to synopsis text for sentiment and content signals, combining with structured features for a hybrid feature set.',
+      'Trained an XGBoost classifier with scale_pos_weight to handle class imbalance (65% positive / 35% negative), achieving 80% accuracy after hyperparameter tuning.'
+    ],
+    metric: '↗ 80% accuracy with XGBoost',
+    links: [{ label: 'GitHub ↗', url: 'https://github.com/YOUR-GITHUB/audience-score-prediction' }]
+  }
+};
+
+function openModal(id) {
+  const p = projects[id];
+  document.getElementById('mYear').textContent = p.year;
+  document.getElementById('mTitle').innerHTML = p.title;
+  document.getElementById('mTags').innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+  document.getElementById('mBullets').innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
+  document.getElementById('mMetric').textContent = p.metric || '';
+  document.getElementById('mLinks').innerHTML = p.links.map(l => `<a href="${l.url}" target="_blank" class="modal-link">${l.label}</a>`).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('projectModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.getElementById('projectModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+
+<div class="section-divider reveal"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label reveal">Skills</p>
+  <h2 class="reveal">Tools &amp; technologies</h2>
+  <div class="skills-grid">
+    <div class="reveal">
+      <div class="skill-group-label">Languages</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Python</span><span class="skill-pill">SQL</span><span class="skill-pill">R</span><span class="skill-pill">C</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-group-label">ML &amp; Statistical Modeling</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Scikit-learn</span><span class="skill-pill">XGBoost</span><span class="skill-pill">PyTorch</span><span class="skill-pill">TensorFlow</span><span class="skill-pill">Statsmodels</span><span class="skill-pill">SciPy</span><span class="skill-pill">SMOTE</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-group-label">NLP &amp; Time Series</div>
+      <div class="skill-pills">
+        <span class="skill-pill">HuggingFace Transformers</span><span class="skill-pill">BART / BERT</span><span class="skill-pill">TF-IDF</span><span class="skill-pill">ARIMA / SARIMA</span><span class="skill-pill">Web Scraping</span><span class="skill-pill">BeautifulSoup</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-group-label">Finance &amp; Risk Analytics</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Credit Risk Analysis</span><span class="skill-pill">Financial Statement Analysis</span><span class="skill-pill">Loan Performance Analytics</span><span class="skill-pill">OLS Regression</span><span class="skill-pill">Hypothesis Testing</span><span class="skill-pill">Clustering &amp; Segmentation</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-group-label">Data &amp; Visualization</div>
+      <div class="skill-pills">
+        <span class="skill-pill">NumPy</span><span class="skill-pill">Pandas</span><span class="skill-pill">Matplotlib</span><span class="skill-pill">Seaborn</span><span class="skill-pill">Tableau</span><span class="skill-pill">Power BI</span><span class="skill-pill">Excel</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skill-group-label">Tools &amp; Platforms</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Jupyter</span><span class="skill-pill">Google Colab</span><span class="skill-pill">Git / GitHub</span><span class="skill-pill">Microsoft Office</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider reveal"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label reveal">Contact</p>
+  <p class="reveal">Open to full-time roles in <strong style="color: var(--text);">data science, analytics, and business analytics</strong> within finance and fintech.</p>
+  <div class="contact-links reveal">
+    <a href="mailto:neha23nagaraj@gmail.com" class="contact-link">neha23nagaraj@gmail.com</a>
+    <a href="tel:+15512674174" class="contact-link">+1 (551) 267-4174</a>
+    <a href="https://www.linkedin.com/in/neha-nagaraj-23j2002/" target="_blank" class="contact-link">LinkedIn ↗</a>
+    <a href="https://github.com/neha23nagaraj" target="_blank" class="contact-link">GitHub ↗</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Neha Nagaraj</span>
+</footer>
+
+<script>
+  // Theme toggle
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light');
+    document.getElementById('themeToggle').textContent = isLight ? '☾ Dark' : '☀ Light';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+  }
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light');
+    document.getElementById('themeToggle').textContent = '☾ Dark';
+  }
+
+  // Scroll reveal (staggered for children)
+  const revealObserver = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Stagger direct children if they have reveal class
+        const kids = e.target.querySelectorAll('.reveal-child');
+        kids.forEach((k, i) => setTimeout(() => k.classList.add('visible'), i * 80));
+      }
+    }),
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .section-divider').forEach(el => revealObserver.observe(el));
+
+  // Active tab scroll-spy
+  const sections = document.querySelectorAll('section[id], div[id="hero"]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const setActive = (id) => navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  const spyObserver = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }),
+    { rootMargin: '-30% 0px -60% 0px', threshold: 0 }
+  );
+  sections.forEach(s => spyObserver.observe(s));
+  navLinks.forEach(a => a.addEventListener('click', () => {
+    navLinks.forEach(l => l.classList.remove('active'));
+    a.classList.add('active');
+  }));
+</script>
+</body>
+</html>
